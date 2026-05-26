@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Project</title>
+</head>
+<body>
+
+<h2>Contact Form</h2>
+
+<form id="myForm">
+
+  <input type="text" name="name" placeholder="Name" required>
+  <br><br>
+
+  <input type="email" name="email" placeholder="Email" required>
+  <br><br>
+
+  <button type="submit">Submit</button>
+
+</form>
+
+<script>
+document.getElementById("myForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const formData = {
+    name: e.target.name.value,
+    email: e.target.email.value
+  };
+
+  const response = await fetch("http://localhost:3000/submit", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(formData)
+  });
+
+  const result = await response.text();
+
+  alert(result);
+});
+</script>
+
+</body>
+</html>
